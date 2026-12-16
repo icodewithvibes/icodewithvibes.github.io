@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0b">
+<title>Game room · ICodeWithVibes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23121214'/%3E%3Cpath fill='white' d='M5 9h7l8 14 8-14h7L22 32h-4Z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{--line:#ffffff1f;--soft:#a3a3ac;--ease:cubic-bezier(.22,1,.36,1);margin:0;background:radial-gradient(ellipse at 72% 0,#171b22,transparent 58%) no-repeat,#0a0a0b;color:#ededef;min-height:100vh;font:15px 'Segoe UI',Arial,sans-serif}
+main{max-width:1380px;width:91%;margin:auto;padding-bottom:36px}
+a,button{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}button{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;border:1px solid var(--line);border-radius:12px;background:#ffffff08;min-height:40px;padding:0 14px;font-size:13px;transition:background .2s}button:hover{background:#ffffff18}
+:focus-visible{outline:2px solid #c9d1dc;outline-offset:3px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header,.bar,header h1,.play,.links,.tile div{display:flex;align-items:center}header,.bar,.tile div{justify-content:space-between}
+header{height:clamp(76px,11vh,112px)}h1{font-size:20px;letter-spacing:-.8px;gap:12px;font-weight:600}h1 svg{width:33px;height:32px}
+.hero{position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden;height:clamp(310px,44vh,494px);border-radius:26px;box-shadow:0 20px 45px #0004,inset 0 0 0 1px var(--line);padding:5%;background:#121316}
+.hero img,.hero:before{position:absolute;right:0;top:0;height:100%;width:83%;object-fit:cover;object-position:50% 38%;z-index:-2}
+.hero:before{content:'';width:100%;z-index:-1;background:linear-gradient(90deg,#101115 17%,#101115e8 24%,transparent 56%),linear-gradient(0deg,#0b0c0f75,transparent 40%);border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff1f}
+.tag{display:flex;align-items:center;gap:10px;color:#c9d1dc;font-size:11px;letter-spacing:2.4px;text-transform:uppercase;font-weight:600}.tag:before{content:'';width:25px;height:1px;background:#a3a3ac}
+.hero h2{font-size:clamp(60px,7.3vw,110px);font-weight:700;letter-spacing:-.076em;margin:8px 0 10px -4px;line-height:1.08;background:linear-gradient(165deg,#fff 25%,#aebaca 90%);background-clip:text;color:transparent}
+.hero p{color:#c4c8d0;margin:0 0 28px;font-size:15px}.links{gap:10px}.links button{width:46px;min-height:46px;backdrop-filter:blur(10px)}
+.play{gap:12px;background:linear-gradient(165deg,#fff,#c9d1dc);color:#0a0a0b;font-weight:600;padding:0 23px;height:46px;border-radius:12px;transition:transform .3s var(--ease)}.play:hover{transform:translateY(-2px)}.play svg{width:15px;fill:currentColor}
+.bar{margin:30px 0 17px}.bar h2{font-size:22px;font-weight:600;letter-spacing:-.7px;margin:0}.bar a{font-size:13px;color:#c9d1dc;display:flex;align-items:center;gap:6px}.bar svg{width:15px}
+nav{display:grid;gap:clamp(10px,1.45vw,24px);grid-template-columns:repeat(5,minmax(0,1fr))}.tile{position:relative;min-width:0}.tile a{display:block;border-radius:16px}.tile figure{aspect-ratio:1.54;overflow:hidden;border-radius:16px;position:relative;margin:0;background:#1b1b1e}.tile img{object-fit:cover;display:block;width:100%;height:100%;transition:transform .65s var(--ease)}.tile figure:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:inherit}.tile a:hover img,.tile a:focus-visible img{transform:scale(1.065)}
+.tile button{position:absolute;padding:0;width:36px;min-height:36px;bottom:2px;right:0;background:transparent;border:0;color:var(--soft)}.tile button:hover{background:#ffffff12;color:white}
+.tile div{margin:13px 38px 0 1px;font-size:clamp(15px,1.25vw,20px);font-weight:600;letter-spacing:-.45px;line-height:1.22}.tile small{color:var(--soft);display:block;margin:5px 0 0 1px;font-size:13px}
+#msg{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:13px 18px;box-shadow:0 10px 40px #0006;background:#25262a;border-radius:14px;max-width:95%;overflow-wrap:anywhere}#msg:empty{display:none}
+@media(max-width:980px){nav{grid-template-columns:repeat(3,1fr);row-gap:22px}.hero img{width:90%;right:-9%}.hero:before{background:linear-gradient(90deg,#101115 20%,transparent 68%)}}
+@media(max-width:640px){main{width:92%}.hero{height:430px;align-items:end;padding:24px}.hero img{top:-5%;width:133%;right:-4%;height:72%}.hero:before{background:linear-gradient(0deg,#101115 28%,transparent 70%)}.hero h2{font-size:56px}.hero p{margin-bottom:18px;font-size:13px}.tag{display:none}nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.bar{margin-top:24px}.bar h2,h1{font-size:18px}.bar a{font-size:12px}header button{padding:0 11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="copy" viewBox="0 0 24 24"><path d="M9 14a5 5 0 0 0 7 .4l4-4a5 5 0 0 0-7-7L11 5M15 10a5 5 0 0 0-7-.4l-4 4a5 5 0 0 0 7 7l2-2"/></symbol></svg>
+<main>
+<header><h1><svg viewBox="0 0 36 30" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1 3h8l9 15L27 3h8L20 28h-4zM13 3h10l-5 9z"/></svg>Game room</h1><button data-home><svg><use href="#copy"/></svg>Copy menu link</button></header>
+<section class="hero"><img src="img/yeshesi.jpg" alt=""><div><span class="tag">Pacific Loop</span><h2>YesHesi</h2><p>Highway driving &nbsp;·&nbsp; Solo or online</p><div class="links"><a class="play" href="https://icodewithvibes.github.io/yeshesi/"><svg viewBox="0 0 20 20"><path d="M4 3v14l12-7z"/></svg>Play YesHesi</a><button aria-label="Copy YesHesi link"><svg><use href="#copy"/></svg></button></div></div></section>
+<div class="bar"><h2>More games</h2><a href="https://icodewithvibes.github.io/yeshesi/classic.html">Nightshift Express Classic <svg viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+<nav aria-label="Games">
+<article class="tile"><a href="https://icodewithvibes.github.io/hoopcity17/"><figure><img src="img/hoopcity17.jpg" alt=""></figure><div>Hoop City ’17</div><small>Basketball</small></a><button aria-label="Copy Hoop City ’17 link"><svg><use href="#copy"/></svg></button></article>
+<article class="tile"><a href="https://icodewithvibes.github.io/windblade-play/"><figure><img src="img/windblade-play.jpg" alt=""></figure><div>Windblade</div><small>Action RPG</small></a><button aria-label="Copy Windblade link"><svg><use href="#copy"/></svg></button></article>
+<article class="tile"><a href="https://icodewithvibes.github.io/blockhaven/"><figure><img src="img/blockhaven.jpg" alt=""></figure><div>Blockhaven</div><small>Sandbox</small></a><button aria-label="Copy Blockhaven link"><svg><use href="#copy"/></svg></button></article>
+<article class="tile"><a href="https://icodewithvibes.github.io/riftrumble/"><figure><img src="img/riftrumble.jpg" alt=""></figure><div>Rift Rumble</div><small>Platform fighter</small></a><button aria-label="Copy Rift Rumble link"><svg><use href="#copy"/></svg></button></article>
+<article class="tile"><a href="https://icodewithvibes.github.io/sunburn-syndicate/"><figure><img src="img/sunburn-syndicate.jpg" alt=""></figure><div>Sunburn Syndicate</div><small>Co-op adventure</small></a><button aria-label="Copy Sunburn Syndicate link"><svg><use href="#copy"/></svg></button></article>
+</nav>
+</main>
+<output id="msg" role="status"></output>
+<script>
+const msg=document.querySelector('#msg')
+let timeout
+for(const button of document.querySelectorAll('button')){
+ button.title=button.getAttribute('aria-label')||button.innerText
+ button.onclick=async()=>{
+ const home=button.hasAttribute('data-home'),url=home?'https://icodewithvibes.github.io/':button.parentElement.querySelector('a').href
+ clearTimeout(timeout)
+ try{await navigator.clipboard.writeText(url);msg.textContent=home?'Menu link copied':button.title.slice(5,-5)+' link copied'}
+ catch{msg.textContent=url;getSelection().selectAllChildren(msg)}
+ timeout=setTimeout(()=>msg.textContent='',3500)
+ }
+}
+</script>
+</body>
+</html>
